@@ -1,0 +1,135 @@
+[
+  {
+    "device": "env-sensor-01",
+    "room": "HUB-1-01",
+    "time": "2026-11-03T09:15:00Z",
+    "readings": {
+      "temperature_c": 21.4,
+      "humidity_pct": 38,
+      "co2_ppm": 612
+    }
+  },
+  {
+    "device": "env-sensor-02",
+    "room": "HUB-1-02",
+    "time": "2026-11-03T09:15:00Z",
+    "readings": {
+      "temperature_c": 22.1,
+      "humidity_pct": 35,
+      "co2_ppm": 540
+    }
+  },
+  {
+    "device": "env-sensor-03",
+    "room": "HUB-0-01",
+    "time": "2026-11-03T09:15:00Z",
+    "readings": {
+      "temperature_c": 18.7,
+      "humidity_pct": 47,
+      "co2_ppm": 455
+    }
+  },
+  {
+    "device": "plug-01",
+    "room": "HUB-0-02",
+    "time": "2026-11-03T09:15:00Z",
+    "readings": {
+      "power_w": 1250.5,
+      "switch": "on"
+    }
+  },
+  {
+    "device": "door-01",
+    "room": "HUB-0-01",
+    "time": "2026-11-03T09:20:00Z",
+    "readings": {
+      "contact": "open"
+    }
+  },
+  {
+    "device": "door-01",
+    "room": "HUB-0-01",
+    "time": "2026-11-03T09:22:00Z",
+    "readings": {
+      "contact": "closed"
+    }
+  },
+  {
+    "device": "env-sensor-01",
+    "room": "HUB-1-01",
+    "time": "2026-11-03T09:30:00Z",
+    "readings": {
+      "temperature_c": 21.6,
+      "humidity_pct": 39,
+      "co2_ppm": 655
+    }
+  },
+  {
+    "device": "env-sensor-02",
+    "room": "HUB-1-02",
+    "time": "2026-11-03T09:30:00Z",
+    "readings": {
+      "temperature_c": 22.3,
+      "humidity_pct": 35,
+      "co2_ppm": 566
+    }
+  },
+  {
+    "device": "env-sensor-03",
+    "room": "HUB-0-01",
+    "time": "2026-11-03T09:30:00Z",
+    "readings": {
+      "temperature_c": 18.9,
+      "humidity_pct": 46,
+      "co2_ppm": 470
+    }
+  },
+  {
+    "device": "plug-01",
+    "room": "HUB-0-02",
+    "time": "2026-11-03T09:30:00Z",
+    "readings": {
+      "power_w": 2.1,
+      "switch": "on"
+    }
+  },
+  {
+    "device": "env-sensor-01",
+    "room": "HUB-1-01",
+    "time": "2026-11-03T09:45:00Z",
+    "readings": {
+      "temperature_c": 21.9,
+      "humidity_pct": 40,
+      "co2_ppm": 704
+    }
+  },
+  {
+    "device": "env-sensor-02",
+    "room": "HUB-1-02",
+    "time": "2026-11-03T09:45:00Z",
+    "readings": {
+      "temperature_c": 22.4,
+      "humidity_pct": 36,
+      "co2_ppm": 590
+    }
+  },
+  {
+    "device": "env-sensor-03",
+    "room": "HUB-0-01",
+    "time": "2026-11-03T09:45:00Z",
+    "readings": {
+      "temperature_c": 19.2,
+      "humidity_pct": 46,
+      "co2_ppm": 488
+    }
+  },
+  {
+    "device": "plug-01",
+    "room": "HUB-0-02",
+    "time": "2026-11-03T09:45:00Z",
+    "readings": {
+      "power_w": 1180.0,
+      "switch": "on"
+    }
+  }
+]

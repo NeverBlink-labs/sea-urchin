@@ -1,0 +1,55 @@
+# Starts SEA-URCHIN from its image in the HEDGE-IoT App Store. See README.md.
+#
+#   docker compose up -d                     the service, Studio on http://localhost:9091/
+#   docker compose --profile kafka up -d     plus a Kafka broker (tutorial 3)
+#   docker compose --profile ke up -d        plus a Knowledge Engine (tutorial 4)
+#   docker compose --profile docling up -d   plus Docling, to upload PDF, Word or image
+#                                            files to "Import from a document" (about 7.5 GB)
+#
+# The image is built for amd64 and arm64 (a Raspberry Pi, say). Docker picks the right one.
+services:
+  sea-urchin:
+    image: registry.haslab-dataspace.pt/sea-urchin/sea-urchin:1.0.0
+    ports:
+      - "9090:9090"
+      - "9091:9091"
+    environment:
+      # The key of the LLM the mapping creator calls, from .env. Empty is fine for the rest.
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      # The repository, kept across restarts. It starts with the example reference data.
+      - repositories:/project/.data/repositories
+      # Pipelines made in the Studio, kept here as files.
+      - ./store:/project/.rusalka/store
+
+  kafka:
+    image: apache/kafka:3.9.1
+    profiles: [kafka]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+
+  # Reads uploaded files for "Import from a document". Pasted text needs no Docling.
+  docling:
+    image: ghcr.io/docling-project/docling-serve-cpu:latest
+    profiles: [docling]
+
+  # TNO's Knowledge Engine smart connector, its REST API on http://localhost:8280/rest.
+  knowledge-engine:
+    image: ghcr.io/tno/knowledge-engine/smart-connector:1.5.0
+    profiles: [ke]
+    ports:
+      - "8280:8280"
+
+volumes:
+  repositories: {}

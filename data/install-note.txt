@@ -1,0 +1,8 @@
+Installation note, Seaside Innovation Hub - 1 December 2026
+
+Two more EnviroSense 3 climate sensors went up today:
+
+- env-sensor-04, serial ES3-204814, in the kitchen (HUB-0-02). Measures temperature, humidity and CO2. Connected over Wi-Fi.
+- env-sensor-05 (serial ES3-204815) is in the open office, HUB-1-02. Temperature and humidity only. LoRaWAN.
+
+Both are made by Acme Sensors and were installed on 1 December 2026.

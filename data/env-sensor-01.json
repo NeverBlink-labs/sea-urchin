@@ -1,0 +1,10 @@
+{
+  "device": "env-sensor-01",
+  "room": "HUB-1-01",
+  "time": "2026-11-03T09:15:00Z",
+  "readings": {
+    "temperature_c": 21.4,
+    "humidity_pct": 38,
+    "co2_ppm": 612
+  }
+}
